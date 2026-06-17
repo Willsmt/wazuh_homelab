@@ -70,8 +70,8 @@ Montar um ambiente real de monitoramento de segurança em casa, simulando um ata
 ## 👨‍💻 Autor
 
 **Willians** — Dev com visão de segurança  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://linkedin.com/in/seu-perfil)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/seu-usuario)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://www.linkedin.com/in/willians-martins-dev/)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/Willsmt)
 
 ---
 
