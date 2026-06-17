@@ -1,0 +1,24 @@
+<!--
+  Regras customizadas para detecção de brute force SSH no Windows
+  Arquivo: /var/ossec/etc/rules/windows-sshd-rules.xml
+-->
+
+<group name="windows_sshd,authentication_failed,">
+
+  <!-- Regra base: detecta cada tentativa de login falha via OpenSSH -->
+  <rule id="100001" level="5">
+    <decoded_as>windows-sshd</decoded_as>
+    <match>Failed password</match>
+    <description>Windows OpenSSH: Failed password attempt</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- Regra de correlação: brute force = 8 tentativas em 120 segundos do mesmo IP -->
+  <rule id="100002" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100001</if_matched_sid>
+    <same_srcip/>
+    <description>Windows OpenSSH: Brute force attack detected from $(srcip)</description>
+    <group>authentication_failures,</group>
+  </rule>
+
+</group>

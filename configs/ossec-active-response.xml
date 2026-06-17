@@ -1,0 +1,21 @@
+<!--
+  Trecho do ossec.conf com as configurações de Active Response
+  Arquivo completo: /var/ossec/etc/ossec.conf
+  
+  Adicionar estes blocos antes do fechamento </ossec_config>
+-->
+
+<!-- Define o comando customizado de bloqueio -->
+<command>
+  <name>block-attacker</name>
+  <executable>block-attacker.sh</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<!-- Configura quando e onde executar o bloqueio -->
+<active-response>
+  <command>block-attacker</command>
+  <location>local</location>       <!-- executa no servidor Wazuh (Ubuntu) -->
+  <rules_id>100001</rules_id>      <!-- dispara quando a regra 100001 ativa -->
+  <timeout>180</timeout>           <!-- bloqueia por 3 minutos (180 segundos) -->
+</active-response>

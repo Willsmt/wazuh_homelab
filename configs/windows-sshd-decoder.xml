@@ -1,0 +1,14 @@
+<!-- 
+  Decoder customizado para OpenSSH no Windows
+  Arquivo: /var/ossec/etc/decoders/windows-sshd-decoder.xml
+-->
+
+<decoder name="windows-sshd">
+  <prematch>Failed password for</prematch>
+</decoder>
+
+<decoder name="windows-sshd-failed">
+  <parent>windows-sshd</parent>
+  <regex>Failed password for \S+ user (\S+) from (\S+) port</regex>
+  <order>user, srcip</order>
+</decoder>
